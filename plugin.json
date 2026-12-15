@@ -1,8 +1,8 @@
 {
-  "name": "mayoi-formatters",
-  "displayName": "Ruff & Oxfmt",
+  "name": "mayoi-formatters-plugin",
+  "displayName": "Mayoi Formatters",
   "version": "1.0.0",
-  "description": "Formats Python with Ruff, and JavaScript, TypeScript, JSON, Markdown, YAML, TOML, CSS, HTML, Vue, Handlebars, GraphQL and Svelte with Oxfmt.",
+  "description": "Formats buffers with Biome, Oxfmt, bun or Ruff, and with any command a language registers in customFormatters.",
   "author": "aningdev",
   "mayoi": ">=0.23.11",
   "main": "main.js",
@@ -19,14 +19,31 @@
     "onLanguage:scss",
     "onLanguage:html",
     "onLanguage:vue",
+    "onLanguage:svelte",
     "onLanguage:handlebars",
-    "onLanguage:graphql",
-    "onLanguage:svelte"
+    "onLanguage:graphql"
   ],
   "contributes": {
     "formatters": [
       {
-        "id": "mayoi-formatters.oxfmt",
+        "id": "mayoi-formatters-plugin.biome",
+        "title": "Biome",
+        "languages": [
+          "javascript",
+          "react",
+          "typescript",
+          "json",
+          "css",
+          "scss",
+          "graphql",
+          "markdown",
+          "yaml",
+          "vue",
+          "svelte"
+        ]
+      },
+      {
+        "id": "mayoi-formatters-plugin.oxfmt",
         "title": "Oxfmt",
         "languages": [
           "javascript",
@@ -41,31 +58,91 @@
           "html",
           "vue",
           "handlebars",
-          "graphql",
-          "svelte"
+          "graphql"
         ]
       },
       {
-        "id": "mayoi-formatters.ruff",
+        "id": "mayoi-formatters-plugin.bun",
+        "title": "bun fmt",
+        "languages": [
+          "javascript",
+          "react",
+          "typescript",
+          "json",
+          "css",
+          "scss",
+          "html",
+          "vue",
+          "svelte",
+          "markdown",
+          "yaml",
+          "toml",
+          "graphql",
+          "handlebars"
+        ]
+      },
+      {
+        "id": "mayoi-formatters-plugin.ruff",
         "title": "Ruff",
         "languages": ["python"]
+      },
+      {
+        "id": "mayoi-formatters-plugin.custom",
+        "title": "Custom",
+        "languages": [
+          "python",
+          "javascript",
+          "react",
+          "typescript",
+          "json",
+          "css",
+          "scss",
+          "html",
+          "vue",
+          "svelte",
+          "markdown",
+          "yaml",
+          "toml",
+          "handlebars",
+          "graphql"
+        ]
       }
     ],
     "settings": {
+      "biomePath": {
+        "type": "string",
+        "default": "biome",
+        "description": "The biome program, by name or absolute path (needs Biome 2.x)"
+      },
+      "biomeArgs": {
+        "type": "array",
+        "default": [],
+        "description": "Extra arguments passed to biome format"
+      },
       "oxfmtPath": {
         "type": "string",
         "default": "oxfmt",
         "description": "The oxfmt program, by name or absolute path"
       },
+      "oxfmtArgs": {
+        "type": "array",
+        "default": [],
+        "description": "Extra arguments passed to oxfmt"
+      },
+      "bunPath": {
+        "type": "string",
+        "default": "bun",
+        "description": "The bun program, by name or absolute path"
+      },
+      "bunArgs": {
+        "type": "array",
+        "default": [],
+        "description": "Extra arguments passed to bun fmt"
+      },
       "ruffPath": {
         "type": "string",
         "default": "ruff",
         "description": "The ruff program, by name or absolute path"
-      },
-      "oxfmtArgs": {
-        "type": "array",
-        "default": [],
-        "description": "Extra arguments passed to oxfmt, after --stdin-filepath"
       },
       "ruffArgs": {
         "type": "array",
