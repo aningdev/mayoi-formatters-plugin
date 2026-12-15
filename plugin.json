@@ -1,0 +1,77 @@
+{
+  "name": "mayoi-formatters",
+  "displayName": "Ruff & Oxfmt",
+  "version": "1.0.0",
+  "description": "Formats Python with Ruff, and JavaScript, TypeScript, JSON, Markdown, YAML, TOML, CSS, HTML, Vue, Handlebars, GraphQL and Svelte with Oxfmt.",
+  "author": "aningdev",
+  "mayoi": ">=0.23.11",
+  "main": "main.js",
+  "activation": [
+    "onLanguage:python",
+    "onLanguage:javascript",
+    "onLanguage:react",
+    "onLanguage:typescript",
+    "onLanguage:json",
+    "onLanguage:markdown",
+    "onLanguage:yaml",
+    "onLanguage:toml",
+    "onLanguage:css",
+    "onLanguage:scss",
+    "onLanguage:html",
+    "onLanguage:vue",
+    "onLanguage:handlebars",
+    "onLanguage:graphql",
+    "onLanguage:svelte"
+  ],
+  "contributes": {
+    "formatters": [
+      {
+        "id": "mayoi-formatters.oxfmt",
+        "title": "Oxfmt",
+        "languages": [
+          "javascript",
+          "react",
+          "typescript",
+          "json",
+          "markdown",
+          "yaml",
+          "toml",
+          "css",
+          "scss",
+          "html",
+          "vue",
+          "handlebars",
+          "graphql",
+          "svelte"
+        ]
+      },
+      {
+        "id": "mayoi-formatters.ruff",
+        "title": "Ruff",
+        "languages": ["python"]
+      }
+    ],
+    "settings": {
+      "oxfmtPath": {
+        "type": "string",
+        "default": "oxfmt",
+        "description": "The oxfmt program, by name or absolute path"
+      },
+      "ruffPath": {
+        "type": "string",
+        "default": "ruff",
+        "description": "The ruff program, by name or absolute path"
+      },
+      "oxfmtArgs": {
+        "type": "array",
+        "default": [],
+        "description": "Extra arguments passed to oxfmt, after --stdin-filepath"
+      },
+      "ruffArgs": {
+        "type": "array",
+        "default": [],
+        "description": "Extra arguments passed to ruff format"
+      }
+    }
+  }
+}
